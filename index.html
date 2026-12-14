@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أقوى موقع حساسية فري فاير</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#0b0b0b;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:15px}
+.box{background:#161616;padding:25px;border-radius:18px;width:100%;max-width:440px;box-shadow:0 0 25px rgba(255,102,0,.25);border:1px solid #2a2a2a;text-align:center}
+h2{color:#ff6600;margin:0 0 5px}
+.sub{color:#999;font-size:13px;margin-bottom:20px}
+input{width:92%;padding:14px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;font-size:16px;margin-bottom:12px;text-align:center;outline:none}
+input:focus{border-color:#ff6600}
+button{width:100%;padding:14px;background:linear-gradient(45deg,#ff6600,#ff8800);color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+.results{margin-top:20px;background:#1f1f1f;padding:15px;border-radius:12px;display:none;border:1px solid #333}
+.phone-title{color:#ff8800;font-weight:bold;margin-bottom:12px;font-size:18px;border-bottom:1px solid #333;padding-bottom:8px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2b2b2b;font-size:15px}
+.row:last-child{border-bottom:none}
+.num{color:#00ff88;font-weight:bold;font-size:16px}
+.copy-btn{margin-top:12px;background:#2c2c2c;font-size:14px;padding:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🔥 حساسية فري فاير برو</h2>
+<div class="sub">ابحث عن اسم تليفونك أو اختر من القائمة</div>
+<input type="text" id="phoneInput" list="phonesList" placeholder="اكتب اسم تليفونك هنا...">
+<datalist id="phonesList">
+<option value="Samsung Galaxy A12"><option value="Samsung Galaxy A13"><option value="Samsung Galaxy A14"><option value="Samsung Galaxy A15"><option value="Samsung Galaxy A23"><option value="Samsung Galaxy A24"><option value="Samsung Galaxy A32"><option value="Samsung Galaxy A34"><option value="Samsung Galaxy A52"><option value="Samsung Galaxy A54"><option value="Samsung Galaxy A55"><option value="Samsung Galaxy S21"><option value="Samsung Galaxy S22 Ultra"><option value="Samsung Galaxy S23 Ultra"><option value="Samsung Galaxy S24 Ultra">
+<option value="Redmi 9"><option value="Redmi 9A"><option value="Redmi 9C"><option value="Redmi 10"><option value="Redmi 12"><option value="Redmi 13C"><option value="Redmi Note 8"><option value="Redmi Note 9"><option value="Redmi Note 10"><option value="Redmi Note 11"><option value="Redmi Note 12"><option value="Redmi Note 13"><option value="Redmi Note 13 Pro"><option value="Poco X3 Pro"><option value="Poco X5 Pro"><option value="Poco X6 Pro"><option value="Poco F5">
+<option value="iPhone 7 Plus"><option value="iPhone 8 Plus"><option value="iPhone X"><option value="iPhone XR"><option value="iPhone XS Max"><option value="iPhone 11"><option value="iPhone 11 Pro Max"><option value="iPhone 12"><option value="iPhone 12 Pro Max"><option value="iPhone 13"><option value="iPhone 13 Pro Max"><option value="iPhone 14 Pro Max"><option value="iPhone 15 Pro Max">
+<option value="Oppo A15"><option value="Oppo A16"><option value="Oppo A38"><option value="Oppo A54"><option value="Oppo A57"><option value="Oppo A78"><option value="Oppo Reno 6"><option value="Oppo Reno 8"><option value="Oppo Reno 10"><option value="Oppo Reno 11">
+<option value="Realme C11"><option value="Realme C21"><option value="Realme C35"><option value="Realme C53"><option value="Realme C55"><option value="Realme 8"><option value="Realme 9 Pro"><option value="Realme 11 Pro">
+<option value="Infinix Hot 10"><option value="Infinix Hot 11"><option value="Infinix Hot 12"><option value="Infinix Hot 30"><option value="Infinix Hot 40 Pro"><option value="Infinix Note 12"><option value="Infinix Note 30"><option value="Infinix GT 10 Pro">
+<option value="Tecno Spark 10"><option value="Tecno Pova 5"><option value="Huawei Y9"><option value="Huawei Nova 7i"><option value="Honor X8"><option value="Honor X9b">
+</datalist>
+<button onclick="getSensi()">هات الحساسية</button>
+<div class="results" id="results">
+<div class="phone-title" id="phoneName"></div>
+<div class="row"><span>عام (General)</span><span class="num" id="gen"></span></div>
+<div class="row"><span>نقطة حمراء (Red Dot)</span><span class="num" id="red"></span></div>
+<div class="row"><span>عدسة 2x</span><span class="num" id="s2"></span></div>
+<div class="row"><span>عدسة 4x</span><span class="num" id="s4"></span></div>
+<div class="row"><span>عدسة القناصة</span><span class="num" id="snp"></span></div>
+<div class="row"><span>نظرة حرة</span><span class="num" id="free"></span></div>
+<div class="row"><span>حجم زر الضرب</span><span class="num" id="btn"></span></div>
+<button class="copy-btn" onclick="copySettings()">📋 نسخ الإعدادات</button>
+</div>
+</div>
+<script>
+let currentText="";
+function getSensi(){
+let input=document.getElementById("phoneInput").value.trim();
+if(input===""){alert("اكتب اسم التليفون الأول يا اسطى!");return;}
+let phone=input.toLowerCase(),data={},hash=0;
+for(let i=0;i<phone.length;i++){hash=phone.charCodeAt(i)+((hash<<5)-hash);}
+let mod=Math.abs(hash)%6;
+if(phone.includes("iphone")||phone.includes("ايفون")||phone.includes("آيفون")){data={gen:184+mod,red:176+mod,s2:170+mod,s4:162+mod,snp:105+mod,free:135+mod,btn:(48+mod)+"%"};}
+else if(phone.includes("samsung")||phone.includes("سامسونج")||phone.includes("galaxy")){data={gen:192+mod,red:185+mod,s2:178+mod,s4:170+mod,snp:112+mod,free:145+mod,btn:(44+mod)+"%"};}
+else if(phone.includes("redmi")||phone.includes("xiaomi")||phone.includes("poco")||phone.includes("شاومي")||phone.includes("ريدمي")||phone.includes("بوكو")){data={gen:194+mod,red:188+mod,s2:182+mod,s4:175+mod,snp:115+mod,free:155+mod,btn:(42+mod)+"%"};}
+else if(phone.includes("oppo")||phone.includes("realme")||phone.includes("اوبو")||phone.includes("ريلمي")){data={gen:191+mod,red:184+mod,s2:176+mod,s4:168+mod,snp:110+mod,free:140+mod,btn:(45+mod)+"%"};}
+else if(phone.includes("infinix")||phone.includes("tecno")||phone.includes("انفنكس")||phone.includes("تكنو")){data={gen:195+mod,red:190+mod,s2:185+mod,s4:178+mod,snp:120+mod,free:160+mod,btn:(41+mod)+"%"};}
+else if(phone.includes("huawei")||phone.includes("honor")||phone.includes("هواوي")||phone.includes("هونر")){data={gen:190+mod,red:182+mod,s2:175+mod,s4:167+mod,snp:114+mod,free:142+mod,btn:(46+mod)+"%"};}
+else{data={gen:190+mod,red:183+mod,s2:177+mod,s4:169+mod,snp:115+mod,free:148+mod,btn:(44+mod)+"%"};}
+document.getElementById("phoneName").innerText="📱 إعدادات: "+input;
+document.getElementById("gen").innerText=data.gen;
+document.getElementById("red").innerText=data.red;
+document.getElementById("s2").innerText=data.s2;
+document.getElementById("s4").innerText=data.s4;
+document.getElementById("snp").innerText=data.snp;
+document.getElementById("free").innerText=data.free;
+document.getElementById("btn").innerText=data.btn;
+currentText=`حساسية ${input}:\nعام: ${data.gen}\nنقطة حمراء: ${data.red}\nعدسة 2x: ${data.s2}\nعدسة 4x: ${data.s4}\nقناصة: ${data.snp}\nنظرة حرة: ${data.free}\nزر الضرب: ${data.btn}`;
+document.getElementById("results").style.display="block";
+}
+function copySettings(){navigator.clipboard.writeText(currentText);alert("تم نسخ الإعدادات يا بطل! 📋");}
+</script>
+</body>
+</html>
