@@ -60,16 +60,17 @@ function getSensi(){
 let input=document.getElementById("phoneInput").value.trim();
 if(input===""){alert("اكتب اسم التليفون الأول يا اسطى!");return;}
 let phone=input.toLowerCase(),data={},hash=0;
-for(let i=0;i<phone.length;i++){hash=phone.charCodeAt(i)+((hash<<5)-hash);}
-let mod=Math.abs(hash)%5;
+for(let i=0;i<phone.length;i++){hash=phone.charCodeAt(i)*17+((hash<<5)-hash);}
+let m1=Math.abs(hash)%7;
+let m2=Math.abs(hash*3)%9;
 
-if(phone.includes("iphone")||phone.includes("ايفون")||phone.includes("آيفون")){data={gen:187+mod,red:179+mod,s2:173+mod,s4:165+mod,snp:108+mod,free:138+mod,btn:(47+mod)+"%"};}
-else if(phone.includes("samsung")||phone.includes("سامسونج")||phone.includes("galaxy")){data={gen:195+mod,red:188+mod,s2:181+mod,s4:173+mod,snp:115+mod,free:148+mod,btn:(43+mod)+"%"};}
-else if(phone.includes("redmi")||phone.includes("xiaomi")||phone.includes("poco")||phone.includes("شاومي")||phone.includes("ريدمي")||phone.includes("بوكو")){data={gen:196+mod,red:190+mod,s2:184+mod,s4:177+mod,snp:118+mod,free:158+mod,btn:(41+mod)+"%"};}
-else if(phone.includes("oppo")||phone.includes("realme")||phone.includes("اوبو")||phone.includes("ريلمي")){data={gen:194+mod,red:187+mod,s2:179+mod,s4:171+mod,snp:113+mod,free:143+mod,btn:(44+mod)+"%"};}
-else if(phone.includes("infinix")||phone.includes("tecno")||phone.includes("انفنكس")||phone.includes("تكنو")){data={gen:196+mod,red:191+mod,s2:186+mod,s4:179+mod,snp:122+mod,free:162+mod,btn:(40+mod)+"%"};}
-else if(phone.includes("huawei")||phone.includes("honor")||phone.includes("هواوي")||phone.includes("هونر")){data={gen:193+mod,red:185+mod,s2:178+mod,s4:170+mod,snp:116+mod,free:145+mod,btn:(45+mod)+"%"};}
-else{data={gen:193+mod,red:186+mod,s2:180+mod,s4:172+mod,snp:116+mod,free:150+mod,btn:(43+mod)+"%"};}
+if(phone.includes("iphone")||phone.includes("ايفون")||phone.includes("آيفون")){data={gen:181+m1,red:189+m2,s2:168+m1,s4:174+m2,snp:118+m1,free:145+m2,btn:(46+m1)+"%"};}
+else if(phone.includes("samsung")||phone.includes("سامسونج")||phone.includes("galaxy")){data={gen:191+m1,red:190+m2,s2:184+m1,s4:179+m2,snp:124+m1,free:155+m2,btn:(41+m1)+"%"};}
+else if(phone.includes("redmi")||phone.includes("xiaomi")||phone.includes("poco")||phone.includes("شاومي")||phone.includes("ريدمي")||phone.includes("بوكو")){data={gen:193+m1,red:191+m2,s2:187+m1,s4:182+m2,snp:128+m1,free:165+m2,btn:(39+m1)+"%"};}
+else if(phone.includes("oppo")||phone.includes("realme")||phone.includes("اوبو")||phone.includes("ريلمي")){data={gen:189+m1,red:191+m2,s2:181+m1,s4:176+m2,snp:121+m1,free:150+m2,btn:(42+m1)+"%"};}
+else if(phone.includes("infinix")||phone.includes("tecno")||phone.includes("انفنكس")||phone.includes("تكنو")){data={gen:194+m1,red:191+m2,s2:189+m1,s4:185+m2,snp:130+m1,free:170+m2,btn:(38+m1)+"%"};}
+else if(phone.includes("huawei")||phone.includes("honor")||phone.includes("هواوي")||phone.includes("هونر")){data={gen:188+m1,red:190+m2,s2:180+m1,s4:175+m2,snp:122+m1,free:152+m2,btn:(43+m1)+"%"};}
+else{data={gen:190+m1,red:190+m2,s2:182+m1,s4:177+m2,snp:125+m1,free:158+m2,btn:(41+m1)+"%"};}
 
 document.getElementById("phoneName").innerText="❄️ إعدادات OB56 لـ: "+input;
 document.getElementById("gen").innerText=data.gen;
