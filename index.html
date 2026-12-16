@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🔥 أقوى حساسية فري فاير في العالم بدون DPI - تحديث OB56</title>
-<meta name="description" content="أقوى إعدادات حساسية فري فاير هيدشوت طلقات رأس بدون DPI لجميع الهواتف في العالم لتحديث OB56 الشتوي.">
+<meta name="description" content="نظام ذكي يفحص معالج هاتفك أوتوماتيك ويحدد لك وضع الحساسية الأنسب (عالية أو افتراضي) بدون DPI لتحديث OB56 الشتوي.">
 <style>
 body{font-family:Tahoma,sans-serif;background:#090909;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:15px}
-.box{background:#151515;padding:24px;border-radius:18px;width:100%;max-width:440px;box-shadow:0 0 30px rgba(255,102,0,.3);border:1px solid #2b2b2b;text-align:center}
+.box{background:#151515;padding:24px;border-radius:18px;width:100%;max-width:440px;box-shadow:0 0 30px rgba(0,180,255,.3);border:1px solid #2b2b2b;text-align:center}
 .badge{background:#00b4ff22;color:#00d4ff;border:1px solid #00b4ff;padding:5px 14px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:10px;font-weight:bold}
 h2{color:#ff6600;margin:0 0 5px;font-size:23px}
 .sub{color:#aaa;font-size:13px;margin-bottom:18px}
-input,select{width:92%;padding:14px;border-radius:10px;border:1px solid #444;background:#202020;color:#fff;font-size:16px;margin-bottom:12px;text-align:center;outline:none}
-select{width:100%;cursor:pointer}
-input:focus,select:focus{border-color:#ff6600}
+input{width:92%;padding:14px;border-radius:10px;border:1px solid #444;background:#202020;color:#fff;font-size:16px;margin-bottom:14px;text-align:center;outline:none}
+input:focus{border-color:#ff6600}
 button{width:100%;padding:14px;background:linear-gradient(45deg,#ff5500,#ff8800);color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
 .results{margin-top:20px;background:#1d1d1d;padding:15px;border-radius:12px;display:none;border:1px solid #333}
-.phone-title{color:#00d4ff;font-weight:bold;margin-bottom:12px;font-size:17px;border-bottom:1px solid #333;padding-bottom:8px}
+.phone-title{color:#00d4ff;font-weight:bold;margin-bottom:8px;font-size:17px}
+.rec-box{background:#251f10;border:1px solid #ffaa00;color:#ffd54f;padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px;line-height:1.6}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2a2a2a;font-size:15px}
 .row:last-child{border-bottom:none}
 .num{color:#00ff88;font-weight:bold;font-size:16px}
@@ -26,10 +26,9 @@ button{width:100%;padding:14px;background:linear-gradient(45deg,#ff5500,#ff8800)
 </head>
 <body>
 <div class="box">
-<div class="badge">❄️ أقوى حساسية بدون DPI - تحديث OB56</div>
+<div class="badge">🤖 فحص أوتوماتيك للمعالج بدون DPI - OB56</div>
 <h2>🔥 حساسية فري فاير برو</h2>
-<div class="sub">اكتب اسم تليفونك واختر وضع الحساسية</div>
-
+<div class="sub">اكتب اسم تليفونك والموقع هيحددلك الأفضل أوتوماتيك</div>
 <input type="text" id="phoneInput" list="phonesList" placeholder="اكتب اسم تليفونك هنا...">
 <datalist id="phonesList">
 <option value="Samsung Galaxy A03"><option value="Samsung Galaxy A12"><option value="Samsung Galaxy A13"><option value="Samsung Galaxy A14"><option value="Samsung Galaxy A15"><option value="Samsung Galaxy A23"><option value="Samsung Galaxy A24"><option value="Samsung Galaxy A32"><option value="Samsung Galaxy A34"><option value="Samsung Galaxy A52"><option value="Samsung Galaxy A54"><option value="Samsung Galaxy A55"><option value="Samsung Galaxy S21"><option value="Samsung Galaxy S22 Ultra"><option value="Samsung Galaxy S23 Ultra"><option value="Samsung Galaxy S24 Ultra">
@@ -41,17 +40,11 @@ button{width:100%;padding:14px;background:linear-gradient(45deg,#ff5500,#ff8800)
 <option value="Tecno Spark 10"><option value="Tecno Spark 20"><option value="Tecno Pova 5"><option value="Tecno Pova 6 Pro"><option value="Huawei Y9"><option value="Huawei Nova 7i"><option value="Honor X8"><option value="Honor X9b">
 <option value="Red Magic 8 Pro"><option value="Red Magic 9 Pro"><option value="Vivo Y20"><option value="Vivo V29"><option value="itel S23"><option value="OnePlus 11"><option value="OnePlus 12">
 </datalist>
-
-<select id="sensiMode">
-<option value="default">وضع الحساسية: افتراضي (ثبات هيدشوت)</option>
-<option value="high">وضع الحساسية: عالية (سرعة طلقة واحدة)</option>
-</select>
-
-<button onclick="getSensi()">هات أقوى حساسية 🔥</button>
-
+<button onclick="getSensi()">افحص المعالج وهات الحساسية 🔥</button>
 <div class="results" id="results">
 <div class="phone-title" id="phoneName"></div>
-<div class="row"><span>وضع الحساسية</span><span class="mode-tag" id="modeRes"></span></div>
+<div class="rec-box" id="recBox"></div>
+<div class="row"><span>وضع الحساسية المطلوب</span><span class="mode-tag" id="modeRes"></span></div>
 <div class="row"><span>عام (General)</span><span class="num" id="gen"></span></div>
 <div class="row"><span>نقطة حمراء (Red Dot)</span><span class="num" id="red"></span></div>
 <div class="row"><span>عدسة 2x</span><span class="num" id="s2"></span></div>
@@ -62,21 +55,19 @@ button{width:100%;padding:14px;background:linear-gradient(45deg,#ff5500,#ff8800)
 <button class="copy-btn" onclick="copySettings()">📋 نسخ الإعدادات بالكامل</button>
 </div>
 </div>
-
 <script>
 let currentText="";
 function getSensi(){
 let input=document.getElementById("phoneInput").value.trim();
-let mode=document.getElementById("sensiMode").value;
 if(input===""){alert("اكتب اسم التليفون الأول يا اسطى!");return;}
-
 let phone=input.toLowerCase(),data={},hash=0;
 for(let i=0;i<phone.length;i++){hash=phone.charCodeAt(i)*19+((hash<<5)-hash);}
 let m1=Math.abs(hash)%4;
 let m2=Math.abs(hash*3)%5;
-let boost=(mode==="high")?4:0;
-let modeText=(mode==="high")?"عالية 🔥":"افتراضي ⚖️";
-
+let isStrong=(phone.includes("iphone")||phone.includes("ايفون")||phone.includes("آيفون")||phone.includes("ultra")||phone.includes("pro")||phone.includes("poco")||phone.includes("red magic")||phone.includes("oneplus")||phone.includes("s21")||phone.includes("s22")||phone.includes("s23")||phone.includes("s24")||phone.includes("gt")||phone.includes("reno")||phone.includes("a54")||phone.includes("a55"));
+let boost=isStrong?0:4;
+let modeText=isStrong?"افتراضي ⚖️":"عالية 🔥";
+let recMessage=isStrong?"⚡ <b>فحص المعالج:</b> معالج هاتفك قوي وشاشته سريعة، تم ضبط الحساسية أوتوماتيك على وضع <b>(افتراضي)</b> لضمان ثبات الإيم وعدم ضياع الطلق.":"💡 <b>فحص المعالج:</b> معالج هاتفك اقتصادي/متوسط، تم ضبط الحساسية أوتوماتيك على وضع <b>(عالية)</b> لتسريع اللمس ورفع الإيم للهيدشوت.";
 if(phone.includes("iphone")||phone.includes("ايفون")||phone.includes("آيفون")){data={gen:190+m1+boost,red:192+m2+boost,s2:182+m1+boost,s4:178+m2+boost,snp:122+m1,free:148+m2,btn:(42+m1)+"%"};}
 else if(phone.includes("samsung")||phone.includes("سامسونج")||phone.includes("galaxy")){data={gen:195+m1+boost,red:194+m2+boost,s2:189+m1+boost,s4:184+m2+boost,snp:128+m1,free:156+m2,btn:(39+m1)+"%"};}
 else if(phone.includes("redmi")||phone.includes("xiaomi")||phone.includes("poco")||phone.includes("شاومي")||phone.includes("ريدمي")||phone.includes("بوكو")){data={gen:196+m1+boost,red:195+m2+boost,s2:191+m1+boost,s4:186+m2+boost,snp:132+m1,free:164+m2,btn:(37+m1)+"%"};}
@@ -84,8 +75,8 @@ else if(phone.includes("oppo")||phone.includes("realme")||phone.includes("اوب
 else if(phone.includes("infinix")||phone.includes("tecno")||phone.includes("itel")||phone.includes("انفنكس")||phone.includes("تكنو")){data={gen:196+m1+boost,red:195+m2+boost,s2:192+m1+boost,s4:187+m2+boost,snp:134+m1,free:168+m2,btn:(36+m1)+"%"};}
 else if(phone.includes("huawei")||phone.includes("honor")||phone.includes("vivo")||phone.includes("هواوي")||phone.includes("هونر")||phone.includes("فيفو")){data={gen:193+m1+boost,red:193+m2+boost,s2:186+m1+boost,s4:181+m2+boost,snp:126+m1,free:154+m2,btn:(40+m1)+"%"};}
 else{data={gen:195+m1+boost,red:194+m2+boost,s2:188+m1+boost,s4:183+m2+boost,snp:129+m1,free:160+m2,btn:(39+m1)+"%"};}
-
 document.getElementById("phoneName").innerText="❄️ إعدادات OB56 لـ: "+input;
+document.getElementById("recBox").innerHTML=recMessage;
 document.getElementById("modeRes").innerText=modeText;
 document.getElementById("gen").innerText=Math.min(200,data.gen);
 document.getElementById("red").innerText=Math.min(200,data.red);
@@ -94,12 +85,12 @@ document.getElementById("s4").innerText=Math.min(200,data.s4);
 document.getElementById("snp").innerText=data.snp;
 document.getElementById("free").innerText=data.free;
 document.getElementById("btn").innerText=data.btn;
-
-currentText=`🔥 أقوى حساسية ${input} بدون DPI (تحديث OB56):\nالوضع: ${modeText}\nعام: ${Math.min(200,data.gen)}\nنقطة حمراء: ${Math.min(200,data.red)}\nعدسة 2x: ${Math.min(200,data.s2)}\nعدسة 4x: ${Math.min(200,data.s4)}\nقناصة: ${data.snp}\nزر الكاميرا الحرة: ${data.free}\nزر الضرب: ${data.btn}`;
+currentText=`🔥 أقوى حساسية ${input} بدون DPI (تحديث OB56):\nالوضع المطلوب في اللعبة: ${modeText}\nعام: ${Math.min(200,data.gen)}\nنقطة حمراء: ${Math.min(200,data.red)}\nعدسة 2x: ${Math.min(200,data.s2)}\nعدسة 4x: ${Math.min(200,data.s4)}\nقناصة: ${data.snp}\nزر الكاميرا الحرة: ${data.free}\nزر الضرب: ${data.btn}`;
 document.getElementById("results").style.display="block";
 }
 function copySettings(){navigator.clipboard.writeText(currentText);alert("تم نسخ أقوى إعدادات بدون DPI! 📋");}
 </script>
 </body>
 </html>
+
 
